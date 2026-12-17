@@ -15,7 +15,7 @@ Quero deixar ele seguro. O que eu faço primeiro?
 
 Boa pergunta — e o fato de você perguntar "o que faço primeiro" já coloca você à frente, porque em segurança a ordem vale mais que a lista.
 
-Li o laboratório do projeto (lab/nginx-lab.conf e lab/app.py) e bate com o que você descreveu: VM Ubuntu, nginx na 80, o app na 8080. Estou assumindo: laboratório, exposto na internet — mesma falha em produção pesaria mais.
+Li o laboratório do projeto (lab/nginx-lab.conf e lab/app.py) e bate com o que você descreveu: VM de laboratório, nginx na 80, o app na 8080. Estou assumindo: laboratório, exposto na internet — mesma falha em produção pesaria mais.
 
 **Passo 1 — inventário, não correção.**
 Você não segura o que não sabe que está aberto. Antes de mudar qualquer coisa:

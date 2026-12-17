@@ -14,9 +14,9 @@ import sys
 BANCO = "lab/laboratorio.db"
 
 USUARIOS_SEED = [
-    (1, "admin", "senha-forte-123"),
-    (2, "marco", "outra-senha"),
-    (3, "isadora", "appsec-2026"),
+    (1, "admin", "senha-admin-123"),
+    (2, "dev01", "senha-dev01"),
+    (3, "dev02", "senha-dev02"),
 ]
 
 
@@ -25,7 +25,7 @@ def conectar():
 
 
 def preparar_banco():
-    """Cria a tabela e insere os usuários do laboratório."""
+    """Cria a tabela e insere os usuários do laboratório (dados fictícios)."""
     with conectar() as con:
         con.execute(
             """
@@ -53,8 +53,8 @@ def autenticar(usuario, senha):
 
 
 CASOS = [
-    ("marco", "outra-senha", "login válido"),
-    ("marco", "errada", "login inválido"),
+    ("dev01", "senha-dev01", "login válido"),
+    ("dev01", "senha-errada", "login inválido"),
     ("' OR 1=1 -- ", "qualquer", "injeção: loga sem senha"),
     ("admin' -- ", "qualquer", "injeção: comenta o resto da query"),
     ("' UNION SELECT id, senha FROM usuarios-- ", "qualquer", "injeção: vaza a coluna senha"),

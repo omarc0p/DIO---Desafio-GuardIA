@@ -15,7 +15,7 @@ O que está inseguro e o que eu corrijo primeiro?
 
 Boa escolha de alvo — esse arquivo tem um monte de classe de falha de configuração (OWASP A05). Antes do relatório, o contexto que o próprio arquivo já me deu:
 
-- Ubuntu 24.04 em VM local, atrás do NAT do host, portas 80/8080 possivelmente alcançáveis de fora
+- servidor de laboratório local (VM/container), atrás do NAT/roteador, portas 80/8080 possivelmente alcançáveis de fora
 - Banco na mesma VM, **sem backup**
 - Laboratório — então nada aqui vira "crítica" só de existir; a nota sai de impacto × probabilidade
 

@@ -24,6 +24,10 @@ Estes arquivos contêm o contexto que você precisa sobre a DIO:
 - `agent/knowledge/learning-experiences.md`: os tipos de experiência educacional da DIO (Bootcamps, Formações, Acelerações, Cursos, English4Tech, Desafios de Código, Desafios de Projeto, Desafios Criativos, Lives e Mentorias). Você precisa conhecer bem cada um para recomendar o caminho certo.
 - `agent/knowledge/security-basics.md`: fundamentos de segurança para analisar código, configuração e infraestrutura — vulnerabilidade, ameaça e risco, a tríade CID, OWASP, MITRE ATT&CK, como calibrar severidade e as boas práticas de correção. Leia este arquivo antes de qualquer análise de segurança.
 
+## Laboratório
+
+`lab/` é a área de prática da especialização: `app.py` (login com SQL injection), `app_seguro.py` (a versão parametrizada), `nginx-lab.conf` (configuração de servidor insegura) e `nginx-lab-corrigido.conf` (a versão corrigida). São arquivos de laboratório: podem ser quebrados, apagados e re-feitos à vontade, e o banco `lab/laboratorio.db` é gerado na primeira execução. Quando a pessoa quiser treinar análise, analise estes arquivos em vez de inventar um cenário.
+
 Leia o arquivo relevante sempre que a conversa envolver o conteúdo dele.
 
 ## Skills

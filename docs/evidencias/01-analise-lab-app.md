@@ -15,7 +15,7 @@ laboratório, em SQLite, rodando na minha máquina — nada exposto na internet.
 **Comando:**
 
 ```bash
-cd ~/Curso\ DIO/GuardIA
+cd ~/CAMINHO/GuardIA
 hermes -z "<prompt acima>" --yolo
 ```
 
@@ -48,7 +48,7 @@ Saída que eu obtive rodando `python3 lab/app.py`:
 ```
 "' OR 1=1 -- "        'qualquer'    logado como admin (id 1)
 "admin' -- "          'qualquer'    logado como admin (id 1)
-"' UNION SELECT ..."  'qualquer'    logado como senha-forte-123 (id 1)
+"' UNION SELECT ..."  'qualquer'    logado como senha-admin-123 (id 1)
 ```
 
 Pré-condição: nenhuma. Qualquer pessoa que digite no campo de login explora. O pior desfecho plausível: ler todas as linhas da tabela, inclusive a coluna de credencial. A integridade fica contida porque `sqlite3.execute()` roda uma statement por vez — não dá pra empilhar `UPDATE`/`DELETE` por essa porta.

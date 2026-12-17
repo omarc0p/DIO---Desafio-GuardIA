@@ -13,9 +13,9 @@ import sqlite3
 BANCO = "lab/laboratorio.db"
 
 USUARIOS_SEED = [
-    (1, "admin", "senha-forte-123"),
-    (2, "marco", "outra-senha"),
-    (3, "isadora", "appsec-2026"),
+    (1, "admin", "senha-admin-123"),
+    (2, "dev01", "senha-dev01"),
+    (3, "dev02", "senha-dev02"),
 ]
 
 
@@ -59,8 +59,8 @@ def listarUsuarios():
 
 
 CASOS = [
-    ("marco", "outra-senha", True, "login válido"),
-    ("marco", "errada", False, "login inválido"),
+    ("dev01", "senha-dev01", True, "login válido"),
+    ("dev01", "senha-errada", False, "login inválido"),
     ("' OR 1=1 -- ", "qualquer", False, "injeção: agora vira dado, não autentica"),
     ("admin' -- ", "qualquer", False, "injeção: o comentário também é dado"),
     ("' UNION SELECT id, senha FROM usuarios-- ", "qualquer", False, "injeção: nada de UNION"),

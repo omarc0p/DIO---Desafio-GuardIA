@@ -26,12 +26,25 @@ A regra que amarra tudo isso está no `AGENTS.md` (regra 10): **contexto antes d
 
 O harness é a sala onde o agente conversa; o `AGENTS.md` é o manual que ele lê ao entrar. Qualquer harness compatível com o padrão `AGENTS.md` funciona (Hermes, Claude Code, Codex, OpenCode, Antigravity).
 
+### Ambiente de teste
+
+Nada neste projeto depende de uma máquina específica. Os caminhos e nomes abaixo são genéricos: troque pelos seus.
+
+| Item | Neste README | Como descobrir o seu |
+|------|--------------|----------------------|
+| Pasta do projeto | `~/CAMINHO/GuardIA` | onde você clonou o repositório |
+| Usuário do sistema | `<usuario>` | `whoami` |
+| Máquina / host | `<maquina>` | `hostname` ou `hostnamectl` |
+| Sistema operacional | Linux (qualquer distribuição) | `uname -s` |
+| Python | 3.10 ou mais novo (só biblioteca padrão) | `python3 --version` |
+| Banco do laboratório | SQLite, gerado em `lab/laboratorio.db` | apagou, ele volta |
+
 **1. Abra um terminal na pasta do projeto.** Esse é o cuidado que pega muita gente: aberto em outro lugar, o agente não encontra os arquivos.
 
 **Comando:**
 
 ```bash
-cd ~/Curso\ DIO/GuardIA
+cd ~/CAMINHO/GuardIA
 ```
 
 **2. Instale o harness** (aqui, o Hermes, pela documentação oficial):
@@ -63,7 +76,7 @@ técnica do MITRE ATT&CK e reescreva o código."
 
 Nada é "chamado" à mão: o agente lê o `AGENTS.md`, vê a tabela de skills e decide sozinho que precisa da `vulnerability-analysis`.
 
-> **Observação deste repositório:** aqui o Hermes foi instalado num venv em `/tmp` só para os testes e removido depois — a máquina ficou limpa. Os testes da Evidência 1, 2 e 3 foram feitos com ele.
+> **Observação deste repositório:** os testes das Evidências 1, 2 e 3 foram feitos com o Hermes instalado num ambiente temporário (venv), removido depois — a máquina ficou limpa. O mesmo roteiro roda em qualquer harness que leia `AGENTS.md`.
 
 ## As skills do agente
 
@@ -88,7 +101,7 @@ O repositório base já vinha com seis skills; a sétima é a que eu criei.
 Funções:
 
 - **`conectar()`** — abre a conexão com `lab/laboratorio.db`.
-- **`preparar_banco()`** — cria a tabela `usuarios` e insere três usuários de teste (`admin`, `marco`, `isadora`).
+- **`preparar_banco()`** — cria a tabela `usuarios` e insere três usuários fictícios de teste (`admin`, `dev01`, `dev02`).
 - **`autenticar(usuario, senha)`** — o coração da falha: monta a query **concatenando** o que a pessoa digitou e joga no `execute()`. Quem digita não entrega um dado: entrega código SQL.
 - **`CASOS` / `main()`** — uma lista de entradas (duas legítimas, três de injeção) que o `main()` percorre e imprime, para a falha aparecer na tela em vez de ficar escondida.
 
@@ -97,7 +110,7 @@ Funções:
 **Comando:**
 
 ```bash
-cd ~/Curso\ DIO/GuardIA
+cd ~/CAMINHO/GuardIA
 python3 lab/app.py
 ```
 
@@ -106,11 +119,11 @@ python3 lab/app.py
 ```
 USUÁRIO                                   SENHA         RESULTADO
 ------------------------------------------------------------------------------------------------
-'marco'                                   'outra-senha' logado como marco (id 2)       [login válido]
-'marco'                                   'errada'      negado                         [login inválido]
+'dev01'                                   'senha-dev01' logado como dev01 (id 2)       [login válido]
+'dev01'                                   'senha-errada' negado                         [login inválido]
 "' OR 1=1 -- "                            'qualquer'    logado como admin (id 1)       [injeção: loga sem senha]
 "admin' -- "                              'qualquer'    logado como admin (id 1)       [injeção: comenta o resto da query]
-"' UNION SELECT id, senha FROM usuari...  'qualquer'    logado como senha-forte-123 (id 1) [injeção: vaza a coluna senha]
+"' UNION SELECT id, senha FROM usuari...  'qualquer'    logado como senha-admin-123 (id 1) [injeção: vaza a coluna senha]
 ```
 
 Três coisas para reparar nessa saída:
@@ -168,13 +181,13 @@ python3 lab/app_seguro.py
 **Observado** (os três payloads de injeção caem, e os logins legítimos continuam de pé):
 
 ```
-'marco'                                   'outra-senha' logado como marco (id 2)       OK  [login válido]
-'marco'                                   'errada'      negado                         OK  [login inválido]
+'dev01'                                   'senha-dev01' logado como dev01 (id 2)       OK  [login válido]
+'dev01'                                   'senha-errada' negado                         OK  [login inválido]
 "' OR 1=1 -- "                            'qualquer'    negado                         OK  [injeção: agora vira dado, não autentica]
 "admin' -- "                              'qualquer'    negado                         OK  [injeção: o comentário também é dado]
 "' UNION SELECT id, senha FROM usuari...  'qualquer'    negado                         OK  [injeção: nada de UNION]
 ------------------------------------------------------------------------------------------------
-Usuários visíveis: admin, isadora, marco
+Usuários visíveis: admin, dev01, dev02
 Todos os casos se comportaram como esperado.
 ```
 
@@ -222,7 +235,7 @@ O conhecimento que dá vocabulário e critério à skill:
 
 **`agent/persona.md`** ganhou a seção **"O especialista em segurança"**: descreve o caráter dessa vertente — contexto antes de comando, critério em vez de alarme, explorar antes de corrigir, corrigir na fonte, validar sempre, e ensinar a pessoa a enxergar a próxima falha sozinha. Também entrou um limite novo: não sugerir comando em servidor que ele nunca viu sem antes perguntar como aquele servidor é.
 
-**`AGENTS.md`** ganhou quatro ajustes:
+**`AGENTS.md`** ganhou cinco ajustes:
 
 | Onde | O que mudou |
 |------|------------|
@@ -283,23 +296,36 @@ Três conversas reais com o agente, salvas em `docs/evidencias/`:
 - **`lab/nginx-lab.conf` é o "antes" e `lab/nginx-lab-corrigido.conf` é o "depois".** Comparar os dois arquivos é a forma mais rápida de ver o que a análise pediu.
 - **Se a skill parecer vaga**, use o próprio agente nela: *"Leia o meu SKILL.md e me pergunte, etapa por etapa, o que ficou ambíguo."*
 - **Para criar outra skill**, o caminho está em `skills/README.md`: pasta nova em `skills/`, `SKILL.md` com `name` e `description`, e registro na tabela do `AGENTS.md`.
-- **O repositório base está intacto** embaixo das mudanças: as seis skills originais (`study-plan`, `unblock-challenge`, `explain-concept`, `web-search`, `portfolio-review`, `ai-builder-path`) continuam funcionando.
+- **O repositório base continua por baixo das mudanças**: as seis skills originais (`study-plan`, `unblock-challenge`, `explain-concept`, `web-search`, `portfolio-review`, `ai-builder-path`) continuam funcionando.
 
 ## Publicando no GitHub
+
+A pasta já vem com o Git inicializado e o primeiro commit feito. Falta só criar o repositório público na sua conta (nome em minúsculas e sem acento, por exemplo `guardia`) e enviar.
 
 **Comando:**
 
 ```bash
-cd ~/Curso\ DIO/GuardIA
+cd ~/CAMINHO/GuardIA
+git branch -M main
+git remote add origin https://github.com/<seu-usuario>/guardia.git
+git push -u origin main
+```
+
+Se você estiver partindo de uma cópia sem histórico (por exemplo, baixada como .zip):
+
+**Comando:**
+
+```bash
+cd ~/CAMINHO/GuardIA
 git init
 git add .
 git commit -m "GuardIA: skill de análise de vulnerabilidades para o DIO Agent"
 git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/guardia.git
+git remote add origin https://github.com/<seu-usuario>/guardia.git
 git push -u origin main
 ```
 
-O repositório já vem com histórico local; o que falta é criar o repositório público na sua conta (nome em minúsculas e sem acento) e enviar o link.
+O link que você envia na submissão é o do **repositório**, não o de um arquivo dentro dele.
 
 ## Checklist de submissão
 
@@ -311,7 +337,7 @@ O repositório já vem com histórico local; o que falta é criar o repositório
 
 ## Remediação e Conscientização
 
-A correção do `lab/app.py` parece pequena — trocar `+` por `?` — e é exatamente aí que mora a lição. O SQL Injection não é um bug de digitação: é a consequência de ter treatado **entrada de usuário como código**. Enquanto a query for montada na mão, com o que vier de fora colado dentro, vai aparecer o próximo ponto de injeção; quando a query é fixa e o valor entra pelo lugar reservado, a classe inteira de falha fecha de uma vez. É por isso que a skill insiste em correção **na fonte** e não no sintoma: filtrar aspa, trocar caractere e esconder botão são remendos; parametrizar é arquitetura.
+A correção do `lab/app.py` parece pequena — trocar `+` por `?` — e é exatamente aí que mora a lição. O SQL Injection não é um bug de digitação: é a consequência de ter tratado **entrada de usuário como código**. Enquanto a query for montada na mão, com o que vier de fora colado dentro, vai aparecer o próximo ponto de injeção; quando a query é fixa e o valor entra pelo lugar reservado, a classe inteira de falha fecha de uma vez. É por isso que a skill insiste em correção **na fonte** e não no sintoma: filtrar aspa, trocar caractere e esconder botão são remendos; parametrizar é arquitetura.
 
 O mesmo vale para o resto do laboratório. `autoindex on` e `.env` servido como estático não quebram nada visivelmente — até alguém varrer a porta e achar o dump do banco. Esses achados não aparecem em teste de função nenhuma: eles só existem do ponto de vista de quem ataca, e é para isso que existe o MITRE ATT&CK, que descreve o sistema por quem invade em vez de por quem construiu. Uma configuração "que funciona" pode estar entregando metade do servidor.
 
