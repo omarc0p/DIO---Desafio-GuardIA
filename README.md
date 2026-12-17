@@ -1,5 +1,7 @@
 # GuardIA — DIO Agent com especialização em AppSec
 
+Repositório: <https://github.com/omarc0p/DIO---Desafio-GuardIA>
+
 Este é um projeto exigido pela plataforma da DIO que envolve evoluir o [DIO Agent](https://github.com/digitalinnovationone/dio-agent) acrescentando a ele uma **skill**, um **arquivo de conhecimento** e uma **persona** voltados para cibersegurança. Nenhum modelo é treinado: o agente aprende pelo que está escrito nos arquivos. O resultado é o **GuardIA**, um mentor que, em vez de responder direto, entende o contexto, avalia impacto, probabilidade e severidade e orienta a correção.
 
 - **`skills/vulnerability-analysis/`** (`SKILL.md` + `README.md`): a skill nova. É o roteiro que o agente segue — contexto, inventário, avaliação de impacto/probabilidade/severidade, explicação da exploração, correção e validação.
@@ -300,14 +302,32 @@ Três conversas reais com o agente, salvas em `docs/evidencias/`:
 
 ## Publicando no GitHub
 
-A pasta já vem com o Git inicializado e o primeiro commit feito. Falta só criar o repositório público na sua conta (nome em minúsculas e sem acento, por exemplo `guardia`) e enviar.
+Repositório do projeto: **<https://github.com/omarc0p/DIO---Desafio-GuardIA>**
+
+A pasta já vem com o Git inicializado, a branch `main` e os commits feitos. O que falta é a autenticação: o GitHub não aceita mais senha da conta em operação Git, só **token** ou **SSH**.
+
+**Opção 1 — token (mais rápida):**
 
 **Comando:**
 
 ```bash
+# Em github.com → Settings → Developer settings → Personal access tokens
+# → Tokens (classic) → Generate new token (classic), com o escopo "repo"
+git config --global credential.helper store   # guarda o token, para não digitar de novo
 cd ~/CAMINHO/GuardIA
-git branch -M main
-git remote add origin https://github.com/<seu-usuario>/guardia.git
+git push -u origin main
+# Username: omarc0p
+# Password: <cole o ghp_...>  ← o token, não a senha da conta
+```
+
+**Opção 2 — SSH (não digita mais nada):**
+
+**Comando:**
+
+```bash
+ssh-keygen -t ed25519 -C "seu-email@exemplo.com"   # Enter, Enter
+cat ~/.ssh/id_ed25519.pub                          # copie e cole em Settings → SSH and GPG keys
+git remote set-url origin git@github.com:omarc0p/DIO---Desafio-GuardIA.git
 git push -u origin main
 ```
 
@@ -321,7 +341,7 @@ git init
 git add .
 git commit -m "GuardIA: skill de análise de vulnerabilidades para o DIO Agent"
 git branch -M main
-git remote add origin https://github.com/<seu-usuario>/guardia.git
+git remote add origin https://github.com/omarc0p/DIO---Desafio-GuardIA.git
 git push -u origin main
 ```
 
@@ -333,7 +353,7 @@ O link que você envia na submissão é o do **repositório**, não o de um arqu
 - [x] Os testes usam só código e servidores meus, de laboratório (`lab/`).
 - [x] Todo arquivo e toda pasta citada neste README existem e têm conteúdo.
 - [x] O link a enviar é o do repositório, não o de um arquivo dentro dele.
-- [ ] Repositório público na minha conta, com nome legível, em minúsculas e sem acento.
+- [x] Repositório público na minha conta, com nome legível: [`DIO---Desafio-GuardIA`](https://github.com/omarc0p/DIO---Desafio-GuardIA).
 
 ## Remediação e Conscientização
 
